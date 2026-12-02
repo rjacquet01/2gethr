@@ -6,7 +6,7 @@ import { AndroidBetaInvite } from '@/components/play-store-badge'
 // first thing on it, so nobody has to scroll past the homepage to find them.
 export const metadata: Metadata = {
   title: 'Join the Togethr Android beta',
-  description: 'Help test Togethr on Android. Three quick steps, and every new family gets a free 30-day Premium trial.',
+  description: 'Help test Togethr on Android. Three quick steps, and every new family gets a free 14-day Premium trial.',
   alternates: { canonical: '/beta' },
 }
 

@@ -15,7 +15,7 @@ import { useAuth } from '@/hooks/use-auth'
 // sign-up who skipped onboarding with "I'll do this later". Several new
 // accounts got stuck on a bare "No family yet / Get Started" page, so this
 // puts the one step that matters (naming a family, which also starts the free
-// 30-day Premium trial) right here, with the name already filled in.
+// 14-day Premium trial) right here, with the name already filled in.
 export function CreateFamilyCard() {
   const { createFamily } = useFamilies()
   const { user } = useAuth()
@@ -32,7 +32,7 @@ export function CreateFamilyCard() {
     setBusy(true)
     const result = await createFamily(value.trim())
     setBusy(false)
-    if (result.success) toast.success('Family created. Your free 30-day Premium trial has started.')
+    if (result.success) toast.success('Family created. Your free 14-day Premium trial has started.')
     else toast.error(result.error || 'Failed to create family')
   }
 
@@ -47,7 +47,7 @@ export function CreateFamilyCard() {
             <div>
               <h2 className="text-lg font-semibold">Set up your family to get started</h2>
               <p className="text-sm text-muted-foreground">
-                One step, and your free 30-day Premium trial starts. No card needed.
+                One step, and your free 14-day Premium trial starts. No card needed.
               </p>
             </div>
           </div>
