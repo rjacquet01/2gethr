@@ -136,7 +136,7 @@ export default function OnboardingPage() {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-foreground">Create a Family</h3>
-                  <p className="text-sm text-muted-foreground">Start fresh and invite your family. Includes a free 30-day Premium trial, no card needed.</p>
+                  <p className="text-sm text-muted-foreground">Start fresh and invite your family. Includes a free 14-day Premium trial, no card needed.</p>
                 </div>
                 <ArrowRight className="w-5 h-5 text-muted-foreground" />
               </CardContent>
@@ -188,7 +188,7 @@ export default function OnboardingPage() {
                 Create Your Family
               </CardTitle>
               <CardDescription>
-                Give your family a name. You can change this later. New families get a free 30-day Premium trial, no card needed.
+                Give your family a name. You can change this later. New families get a free 14-day Premium trial, no card needed.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
