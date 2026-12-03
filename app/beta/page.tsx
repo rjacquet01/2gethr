@@ -1,23 +1,6 @@
-import type { Metadata } from 'next'
-import Link from 'next/link'
-import { AndroidBetaInvite } from '@/components/play-store-badge'
+import { redirect } from 'next/navigation'
 
-// The page behind mytogethr.com/beta (posts and bios). The tester steps are the
-// first thing on it, so nobody has to scroll past the homepage to find them.
-export const metadata: Metadata = {
-  title: 'Join the Togethr Android beta',
-  description: 'Help test Togethr on Android. Three quick steps, and every new family gets a free 14-day Premium trial.',
-  alternates: { canonical: '/beta' },
-}
-
+// The old tester sign-up page. Kept so links in old posts and bios still work.
 export default function BetaPage() {
-  return (
-    <main className="min-h-screen bg-background">
-      <AndroidBetaInvite />
-      <p className="pb-12 text-center text-sm text-muted-foreground">
-        Just want to look around?{' '}
-        <Link href="/" className="underline underline-offset-4 hover:text-foreground">See Togethr on the web</Link>
-      </p>
-    </main>
-  )
+  redirect('/')
 }
