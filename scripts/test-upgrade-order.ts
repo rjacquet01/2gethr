@@ -13,20 +13,20 @@ async function main() {
   const { SUBSCRIPTION_TIERS, priceTaxNote, textAlertsBullet } = await import("../lib/subscription-tiers")
 
   // --- order summary (the prices themselves are not changed) ---
-  assert.equal(SUBSCRIPTION_TIERS.PREMIUM.priceMonthlyCents, 599)
-  assert.equal(SUBSCRIPTION_TIERS.PREMIUM.priceAnnualCents, 5990)
-  assert.equal(SUBSCRIPTION_TIERS.PREMIUM_PLUS.priceMonthlyCents, 999)
-  assert.equal(SUBSCRIPTION_TIERS.PREMIUM_PLUS.priceAnnualCents, 9990)
-  ok("prices unchanged: Plus $5.99/$59.90, Premium $9.99/$99.90")
+  assert.equal(SUBSCRIPTION_TIERS.PREMIUM.priceMonthlyCents, 399)
+  assert.equal(SUBSCRIPTION_TIERS.PREMIUM.priceAnnualCents, 3499)
+  assert.equal(SUBSCRIPTION_TIERS.PREMIUM_PLUS.priceMonthlyCents, 699)
+  assert.equal(SUBSCRIPTION_TIERS.PREMIUM_PLUS.priceAnnualCents, 5999)
+  ok("prices: Plus $3.99/$34.99, Premium $6.99/$59.99")
 
   const show = (s: { listCents: number; discountCents: number; totalCents: number }) =>
     [s.listCents, s.discountCents, s.totalCents].map(centsToDollars).join(" ")
-  assert.equal(show(orderSummaryCents("PREMIUM", "annual")), "$71.88 $11.98 $59.90")
-  assert.equal(show(orderSummaryCents("PREMIUM_PLUS", "annual")), "$119.88 $19.98 $99.90")
+  assert.equal(show(orderSummaryCents("PREMIUM", "annual")), "$47.88 $12.89 $34.99")
+  assert.equal(show(orderSummaryCents("PREMIUM_PLUS", "annual")), "$83.88 $23.89 $59.99")
   ok("annual: 12 x monthly, minus the discount, equals the total (Plus and Premium)")
 
-  assert.equal(show(orderSummaryCents("PREMIUM", "monthly")), "$5.99 $0.00 $5.99")
-  assert.equal(show(orderSummaryCents("PREMIUM_PLUS", "monthly")), "$9.99 $0.00 $9.99")
+  assert.equal(show(orderSummaryCents("PREMIUM", "monthly")), "$3.99 $0.00 $3.99")
+  assert.equal(show(orderSummaryCents("PREMIUM_PLUS", "monthly")), "$6.99 $0.00 $6.99")
   for (const t of ["PREMIUM", "PREMIUM_PLUS"] as const) {
     for (const b of ["monthly", "annual"] as const) {
       const s = orderSummaryCents(t, b)
@@ -41,13 +41,13 @@ async function main() {
     const r = displayPrice(SUBSCRIPTION_TIERS[t], c)
     return [r.main, r.unit, r.sub].join("|")
   }
-  assert.equal(d("PREMIUM", "monthly"), "$5.99|/month|")
-  assert.equal(d("PREMIUM_PLUS", "monthly"), "$9.99|/month|")
-  assert.equal(d("PREMIUM", "annual"), "$59.90|/year|about $4.99/month, billed annually")
-  assert.equal(d("PREMIUM_PLUS", "annual"), "$99.90|/year|about $8.33/month, billed annually")
+  assert.equal(d("PREMIUM", "monthly"), "$3.99|/month|")
+  assert.equal(d("PREMIUM_PLUS", "monthly"), "$6.99|/month|")
+  assert.equal(d("PREMIUM", "annual"), "$34.99|/year|about $2.92/month, billed annually")
+  assert.equal(d("PREMIUM_PLUS", "annual"), "$59.99|/year|about $5.00/month, billed annually")
   assert.equal(d("FREE", "monthly"), "$0|/month|")
   assert.equal(d("FREE", "annual"), "$0|/month|")
-  ok("displayPrice: monthly $5.99/$9.99; annual $59.90/$99.90 with the per-month line; Free $0")
+  ok("displayPrice: monthly $3.99/$6.99; annual $34.99/$59.99 with the per-month line; Free $0")
 
   // --- ?tier= / &billing= ---
   const p = (t: string | null, b: string | null) => { const r = parseUpgradeParams(t, b); return `${r.tier}/${r.billing}` }

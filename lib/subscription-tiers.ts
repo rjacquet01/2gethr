@@ -163,8 +163,8 @@ export const SUBSCRIPTION_TIERS: Record<SubscriptionTierKey, TierDefinition> = {
     key: "PREMIUM",
     name: "Plus",
     description: "Enhanced family features",
-    priceMonthlyCents: 599, // $5.99
-    priceAnnualCents: 5990, // $59.90 (17% off, about 2 months free)
+    priceMonthlyCents: 399, // $3.99
+    priceAnnualCents: 3499, // $34.99 (27% off, about 3 months free)
     limits: {
       maxFamilyMembers: 6,
       maxChildren: 5,
@@ -209,8 +209,8 @@ export const SUBSCRIPTION_TIERS: Record<SubscriptionTierKey, TierDefinition> = {
     key: "PREMIUM_PLUS",
     name: "Premium",
     description: "Full family safety suite",
-    priceMonthlyCents: 999, // $9.99
-    priceAnnualCents: 9990, // $99.90 (17% off, about 2 months free)
+    priceMonthlyCents: 699, // $6.99
+    priceAnnualCents: 5999, // $59.99 (28% off, about 3 months free)
     limits: {
       maxFamilyMembers: 12,
       maxChildren: -1, // Unlimited
